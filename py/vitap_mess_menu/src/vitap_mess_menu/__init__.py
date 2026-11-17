@@ -33,7 +33,9 @@ def main() -> None:
     menu_json = list(special_dict.values())
 
     now = datetime.now()  # noqa: DTZ005
-    menu_dir = Path(f"../menu/{now.year}/{now.month:02}")
+    # optional argv[2]: menu root dir (default ../menu)
+    menu_root = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("../menu")  # noqa: PLR2004
+    menu_dir = menu_root / f"{now.year}" / f"{now.month:02}"
     menu_dir.mkdir(parents=True, exist_ok=True)
     with open(menu_dir / "menu.json", "w") as f:
         json.dump(menu_json, f, indent=4)

@@ -40,7 +40,11 @@ jobs:
         run: |
           month=$(date +%B)
           year=$(date +%Y)
-          file=$(ls ../MenuSpreadSheets/*"${month} ${year}"*.xlsx | head -n 1)
+          file=$(ls ../MenuSpreadSheets/*"${month}"[\ _]"${year}"*.xlsx 2>/dev/null | head -n 1)
+          if [ -z "$file" ]; then
+            echo "No ${month} ${year} spreadsheet yet, skipping"
+            exit 0
+          fi
           echo "Using: $file"
           uv run vitap_mess_menu "$file" ../../menu
 

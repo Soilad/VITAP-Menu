@@ -36,7 +36,8 @@ def gmail_authenticate():
 
 def main() -> None:
     service = gmail_authenticate()
-    currentMonth = datetime.now().strftime("%B")
+    now = datetime.now()
+    currentMonth = now.strftime("%B")
     print(currentMonth)
     messages = (
         service.users()
@@ -45,7 +46,7 @@ def main() -> None:
             userId="me",
             labelIds=["INBOX"],
             maxResults=500,
-            q=f'"mess menu for the month of {currentMonth}"',
+            q='from:cw.mh@vitap.ac.in subject:"Mess Menu" has:attachment filename:xlsx',
         )
         .execute()
     )
@@ -61,7 +62,7 @@ def main() -> None:
             part = parts.pop()
             if part.get("parts"):
                 parts.extend(part["parts"])
-            if part.get("filename"):
+            if part.get("filename") and part["filename"].lower().endswith(".xlsx"):
                 if "data" in part["body"]:
                     file_data = urlsafe_b64decode(part["body"]["data"].encode("UTF-8"))
                     # self.stdout.write('FileData for %s, %s found! size: %s' % (_message['id'], part['filename'], part['size']))
